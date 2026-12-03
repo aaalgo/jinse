@@ -17,10 +17,11 @@ docs/index.html: jinse.tex html-source.py Makefile
 		--metadata=lang:zh-Hans --output="$$build_dir/index.html" "$$build_dir/jinse.tex"; \
 	mv -- "$$build_dir/index.html" "$@"
 
-jinse.pdf: jinse.tex
+jinse-mobile.pdf: TEX_PREFIX = \def\JinseMobile{}
+jinse.pdf jinse-mobile.pdf: jinse.tex
 	@set -eu; \
 	build_dir=$$(mktemp -d .jinse-build.XXXXXX); \
 	trap 'rm -rf -- "$$build_dir"' EXIT; \
-	$(XELATEX) $(XELATEXFLAGS) -output-directory="$$build_dir" "$<"; \
-	$(XELATEX) $(XELATEXFLAGS) -output-directory="$$build_dir" "$<"; \
+	$(XELATEX) $(XELATEXFLAGS) -jobname="$(@:.pdf=)" -output-directory="$$build_dir" "$(TEX_PREFIX)\input{$<}"; \
+	$(XELATEX) $(XELATEXFLAGS) -jobname="$(@:.pdf=)" -output-directory="$$build_dir" "$(TEX_PREFIX)\input{$<}"; \
 	mv -- "$$build_dir/$@" "$@"

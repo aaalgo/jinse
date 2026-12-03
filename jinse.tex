@@ -3,6 +3,13 @@
 \usepackage[margin=28mm]{geometry}
 \usepackage{graphicx}
 
+\ifdefined\JinseMobile
+  \geometry{paperwidth=100mm,paperheight=178mm,hmargin=7mm,vmargin=9mm,includefoot,footskip=6mm}
+  \newcommand{\jinsetitlesize}{\zihao{2}}
+\else
+  \newcommand{\jinsetitlesize}{\zihao{1}}
+\fi
+
 \xeCJKsetup{AutoFallBack=true}
 \setCJKfallbackfamilyfont{\CJKrmdefault}{Noto Serif CJK SC}
 
@@ -27,11 +34,15 @@
   \begin{flushright}
     \zihao{5}%
     {\centering
-      \sbox{\epigraphoriginal}{\epigraphfont\fontsize{8.5pt}{12pt}\selectfont #1}%
-      \ifdim\wd\epigraphoriginal>\linewidth
-        \resizebox{\linewidth}{!}{\usebox{\epigraphoriginal}}%
+      \ifdefined\JinseMobile
+        {\epigraphfont #1\par}%
       \else
-        \usebox{\epigraphoriginal}%
+        \sbox{\epigraphoriginal}{\epigraphfont\fontsize{8.5pt}{12pt}\selectfont #1}%
+        \ifdim\wd\epigraphoriginal>\linewidth
+          \resizebox{\linewidth}{!}{\usebox{\epigraphoriginal}}%
+        \else
+          \usebox{\epigraphoriginal}%
+        \fi
       \fi
       \par
       {\kaishu #2\par}%
@@ -58,7 +69,7 @@
 \begin{document}
 
 \begin{center}
-  {\songti\zihao{1} 《锦瑟》中的欲望与时间\par}
+  {\songti\jinsetitlesize{} 《锦瑟》中的欲望与时间\par}
   \vspace{.65\baselineskip}
   {\zihao{-4} Dr V\par}
 \end{center}
@@ -239,6 +250,10 @@
 川合康三也曾从时间结构入手解读《锦瑟》的尾联\cite{kawai}。他将“此情”理解为诗人当下的情感，而将“成追忆”置于未来，突破了传统解读中过去与现在的二元时间关系。他也注意到，李商隐笔下的恋情可能恰恰因为其虚幻与不确定而格外值得珍惜。这些见解与本文的解读颇有相通之处。川合将“华年”与“当时”置于过去。本文则将“当时”理解为欲望得到满足的未来时刻。正是这一时间定位的改变，使“惘然”与前六句所描写的种种欲望建立起了因果关系，也使我们得以从欲望这一统一的主题出发理解整首《锦瑟》。
 
 \begin{thebibliography}{99}
+  \ifdefined\JinseMobile
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+  \fi
   \bibitem{tangshi} 李商隐诗，见《全唐诗》卷五三九至五四一。
   \bibitem{plato} 柏拉图：《会饮篇》，189e—190a。
   \bibitem{wagner} 瓦格纳：致玛蒂尔德·韦森东克的信，论《特里斯坦与伊索尔德》前奏曲，1859年。

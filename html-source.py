@@ -9,8 +9,9 @@ source = Path(sys.argv[1]).read_text(encoding="utf-8")
 body = source.split("\n\\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
 body = re.sub(r"(?m)^\s*%[^\n]*", "", body)
 body = re.sub(r"\\vspace\{[^}]*\}", "", body)
+body = re.sub(r"\\ifdefined\\JinseMobile\b.*?\\fi\b", "", body, flags=re.DOTALL)
 body = re.sub(
-    r"\\begin\{center\}\s*\{\\songti\\zihao\{1\} (.*?)\\par\}"
+    r"\\begin\{center\}\s*\{\\songti\\jinsetitlesize\{\} (.*?)\\par\}"
     r"\s*\{\\zihao\{-4\} (.*?)\\par\}\s*\\end\{center\}",
     r"\\title{\1}\n\\author{\2}\n\\maketitle",
     body,
