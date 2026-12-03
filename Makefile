@@ -4,7 +4,7 @@ PANDOC ?= pandoc
 PYTHON ?= python3
 
 .PHONY: all html
-all: html
+all: html jinse-mobile.pdf jinse.pdf
 html: docs/index.html
 
 docs/index.html: jinse.tex html-source.py Makefile
